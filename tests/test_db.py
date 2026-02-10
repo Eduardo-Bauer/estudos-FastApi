@@ -8,9 +8,7 @@ def test_create_user(session):
 
     session.add(user)
     session.commit()
-    response = session.scalar(
-        select(User).where(User.email == 'edu@gmail.com')
-    )
+    response = session.scalar(select(User).where(User.email == 'edu@gmail.com'))
 
     assert user.id == 1
     assert response.username == 'eduardo'
